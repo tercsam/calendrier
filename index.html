@@ -2,7 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Notre Calendrier de l'Avent de Noël 🎄✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,25 +24,39 @@
       --gold-bright: #ffe08a;
       --gold-soft: #fdf3d7;
       --border: #ecd9c6;
-      --shadow: 0 12px 28px rgba(8, 16, 13, 0.3);
+      --shadow: 0 10px 24px rgba(8, 16, 13, 0.34);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       color: #fffaf2;
       background:
         radial-gradient(circle at 12% 10%, rgba(234, 185, 86, 0.16), transparent 36%),
         radial-gradient(circle at 88% 16%, rgba(200, 62, 77, 0.24), transparent 42%),
         radial-gradient(circle at 50% 85%, rgba(31, 92, 67, 0.22), transparent 50%),
         linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
-      padding: 2.7rem 1rem 5rem;
+      padding:
+        calc(3.1rem + var(--safe-top))
+        calc(0.95rem + var(--safe-right))
+        calc(5rem + var(--safe-bottom))
+        calc(0.95rem + var(--safe-left));
       position: relative;
       overflow-x: hidden;
     }
@@ -48,16 +64,16 @@
     /* ==================== GUIRLANDE LUMINEUSE NOËL ==================== */
     .string-lights {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 36px;
+      top: var(--safe-top);
+      left: var(--safe-left);
+      right: var(--safe-right);
+      height: 34px;
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
       pointer-events: none;
       z-index: 40;
-      padding: 0 0.85rem;
+      padding: 0 0.5rem;
     }
 
     .string-lights::before {
@@ -72,8 +88,8 @@
     }
 
     .bulb {
-      width: 11px;
-      height: 16px;
+      width: 10px;
+      height: 15px;
       border-radius: 50% 50% 45% 45%;
       margin-top: 6px;
       position: relative;
@@ -84,7 +100,7 @@
       content: "";
       position: absolute;
       top: -3px;
-      left: 3px;
+      left: 2.5px;
       width: 5px;
       height: 4px;
       background: #2b2420;
@@ -136,17 +152,18 @@
       user-select: none;
       animation: fall linear infinite;
       text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+      will-change: transform;
     }
 
     @keyframes fall {
       0% {
-        transform: translateY(-20px) translateX(0) rotate(0deg);
+        transform: translate3d(0, -20px, 0) rotate(0deg);
       }
       50% {
-        transform: translateY(50vh) translateX(18px) rotate(180deg);
+        transform: translate3d(16px, 50vh, 0) rotate(180deg);
       }
       100% {
-        transform: translateY(105vh) translateX(-14px) rotate(360deg);
+        transform: translate3d(-12px, 105vh, 0) rotate(360deg);
       }
     }
 
@@ -166,53 +183,68 @@
       height: 14px;
       border-radius: 3px;
       animation: confettiDrop linear forwards;
+      will-change: transform, opacity;
     }
 
     @keyframes confettiDrop {
       0% {
-        transform: translateY(-10px) rotate(0deg) translateX(0);
+        transform: translate3d(0, -10px, 0) rotate(0deg);
         opacity: 1;
       }
       100% {
-        transform: translateY(105vh) rotate(620deg) translateX(var(--drift, 40px));
+        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(620deg);
         opacity: 0;
       }
     }
 
     .container {
-      max-width: 1080px;
+      width: 100%;
+      max-width: 420px;
       margin: 0 auto;
       position: relative;
       z-index: 5;
     }
 
+    @media (min-width: 640px) {
+      .container {
+        max-width: 1080px;
+      }
+    }
+
     header {
       text-align: center;
-      margin-bottom: 2.1rem;
+      margin-bottom: 1.4rem;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: rgba(234, 185, 86, 0.18);
       border: 1px solid rgba(234, 185, 86, 0.55);
       color: #ffe6a6;
       font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.38rem 0.95rem;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.7rem;
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.1rem, 4.7vw, 3.2rem);
+      font-size: 1.9rem;
       color: #fffaf2;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
       line-height: 1.15;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: clamp(2.1rem, 4.7vw, 3.2rem);
+      }
     }
 
     h1 .gold-accent {
@@ -221,26 +253,34 @@
 
     .subtitle {
       color: #f4e6ea;
-      font-size: 1rem;
-      max-width: 580px;
-      margin: 0 auto 1rem;
-      line-height: 1.55;
+      font-size: 0.94rem;
+      max-width: 360px;
+      margin: 0 auto 0.85rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .subtitle {
+        font-size: 1rem;
+        max-width: 580px;
+      }
     }
 
     /* ==================== COMPTE À REBOURS NOËL ==================== */
     .countdown-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      background: rgba(16, 36, 29, 0.72);
+      gap: 0.5rem;
+      background: rgba(16, 36, 29, 0.75);
       border: 1px solid rgba(234, 185, 86, 0.45);
       color: #ffe9b3;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.42rem 1rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
@@ -250,18 +290,28 @@
     }
 
     .status-bar {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      background: rgba(255, 253, 249, 0.95);
+      gap: 0.55rem 0.75rem;
+      background: rgba(255, 253, 249, 0.96);
       color: var(--ink);
-      border: 1.5px solid rgba(234, 185, 86, 0.82);
-      padding: 0.62rem 1.2rem;
+      border: 1.5px solid rgba(234, 185, 86, 0.85);
+      padding: 0.62rem 0.95rem;
       border-radius: 18px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .status-bar {
+        display: inline-flex;
+        width: auto;
+        font-size: 0.9rem;
+        padding: 0.62rem 1.2rem;
+      }
     }
 
     .status-bar strong {
@@ -271,16 +321,17 @@
     .music-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       border: 1.5px solid #e2c7b1;
       background: #fff8ee;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 0.35rem 0.78rem;
+      padding: 0.36rem 0.78rem;
       border-radius: 999px;
       cursor: pointer;
+      min-height: 34px;
       transition: all 0.2s ease;
     }
 
@@ -290,10 +341,11 @@
       border-color: #a82837;
     }
 
+    /* ==================== NOUVELLE GRILLE MOBILE-FIRST ==================== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
     }
 
     @media (min-width: 640px) {
@@ -309,36 +361,57 @@
       }
     }
 
-    /* Carte / fenêtre 3D */
-    .door-slot {
-      perspective: 1200px;
-      min-height: 178px;
-    }
-
-    .box-inner {
+    .day-tile {
       position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 178px;
+      min-height: 148px;
+      border-radius: 20px;
+      overflow: hidden;
       background: var(--card-surface);
       color: var(--ink);
-      border: 2px dashed #dfb888;
-      border-radius: 18px;
-      padding: 0.85rem;
+      border: 2px solid rgba(234, 185, 86, 0.75);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .day-tile {
+        min-height: 176px;
+      }
+    }
+
+    .day-tile.is-revealed {
+      border-style: solid;
+      border-color: var(--gold);
+      background: #fffdf9;
+    }
+
+    .day-tile.is-revealed .tile-content {
+      cursor: pointer;
+    }
+
+    .day-tile.is-revealed .tile-content:active {
+      background: #fff7e6;
+    }
+
+    .tile-content {
+      flex: 1;
+      padding: 0.8rem 0.7rem 0.6rem;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      box-shadow: inset 0 2px 8px rgba(36, 23, 27, 0.06);
-      overflow: hidden;
+      gap: 0.28rem;
     }
 
     .opened-pill {
       position: absolute;
       top: 0.45rem;
       right: 0.45rem;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       background: #e7f5ee;
       color: #1f5c43;
@@ -349,208 +422,190 @@
     }
 
     .surprise-tag {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--red-dark);
       background: #fdecef;
       border: 1px solid #f7cfd6;
-      padding: 0.18rem 0.52rem;
+      padding: 0.16rem 0.5rem;
       border-radius: 999px;
-      margin-bottom: 0.4rem;
     }
 
     .surprise-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 0.3rem;
-      line-height: 1.25;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .surprise-preview {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       line-height: 1.35;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
     .thumb-preview {
       width: 100%;
-      max-height: 58px;
+      max-height: 48px;
       object-fit: contain;
       border-radius: 8px;
-      margin-bottom: 0.3rem;
       background: #fff9f0;
     }
 
-    /* Volet de porte Noël : charnière à gauche */
-    .door-flap {
+    .tile-footer-actions {
+      display: flex;
+      border-top: 1px solid #f0e0cc;
+      background: #fff8ed;
+    }
+
+    .tile-action-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--red-dark);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.48rem 0.4rem;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .tile-action-btn + .tile-action-btn {
+      border-left: 1px solid #f0e0cc;
+      color: var(--muted);
+    }
+
+    /* Couvercle avant ouverture : propre, tactile, sans rotation latérale étroite */
+    .door-cover {
       position: absolute;
       inset: 0;
+      border: none;
+      width: 100%;
+      height: 100%;
       border-radius: 18px;
       background: linear-gradient(145deg, #d84756, #a82837);
       color: #fffaf2;
-      border: 2px solid rgba(255, 232, 178, 0.82);
-      box-shadow: var(--shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 0 2px rgba(255, 232, 178, 0.78);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.25rem;
       cursor: pointer;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      backface-visibility: visible;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-      user-select: none;
-      padding: 0.6rem;
+      padding: 0.7rem;
       text-align: center;
       z-index: 3;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
 
-    .door-slot:nth-child(3n) .door-flap:not(.locked):not(.day-24) {
+    .day-tile:nth-child(3n) .door-cover:not(.locked):not(.day-24) {
       background: linear-gradient(145deg, #276e50, #174733);
     }
 
-    /* Case 24 : Étoile du Réveillon */
-    .door-flap.day-24:not(.locked) {
+    .door-cover.day-24:not(.locked) {
       background: linear-gradient(145deg, #eab956, #b87c18);
       color: #24171b;
-      border-color: #fff6d6;
-      box-shadow: 0 0 24px rgba(234, 185, 86, 0.45), var(--shadow);
+      box-shadow: inset 0 0 0 2px #fff6d6;
     }
 
-    .door-flap.day-24:not(.locked) .door-number {
+    .door-cover.day-24:not(.locked) .door-number {
       color: #24171b;
       text-shadow: 0 1px 0 rgba(255, 250, 220, 0.7);
     }
 
-    .door-flap::before {
+    .door-cover::before {
       content: "❄️";
       position: absolute;
-      top: 0.42rem;
-      right: 0.5rem;
-      font-size: 0.78rem;
-      opacity: 0.88;
+      top: 0.45rem;
+      right: 0.55rem;
+      font-size: 0.82rem;
+      opacity: 0.9;
     }
 
-    .door-flap.day-24::before {
+    .door-cover.day-24::before {
       content: "⭐";
       opacity: 1;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .door-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    .door-cover:active:not(.locked) {
+      transform: scale(0.97);
     }
 
-    .door-flap:hover:not(.locked):not(.is-open):not(.instant-open) {
-      transform: translateY(-3px) rotateY(-8deg);
-      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.34), 0 0 18px rgba(234, 185, 86, 0.4);
+    .door-cover.is-opening {
+      transform: translateY(-18px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .door-flap.is-open,
-    .door-flap.instant-open {
-      transform: rotateY(-112deg);
-      box-shadow: -8px 10px 20px rgba(10, 20, 16, 0.25);
-    }
-
-    .door-flap.is-open .door-content,
-    .door-flap.instant-open .door-content {
-      transform: scaleX(-1);
-    }
-
-    .door-flap.instant-open,
-    .door-flap.instant-open .door-content {
-      transition: none;
-    }
-
-    .door-flap.locked {
+    .door-cover.locked {
       background: linear-gradient(145deg, #dfd4ce, #cbbcb4);
       color: #6f5c63;
-      border-color: rgba(255, 250, 242, 0.65);
+      box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.65);
       cursor: not-allowed;
-      box-shadow: none;
     }
 
-    .door-flap.locked::before {
+    .door-cover.locked::before {
       content: "🎄";
       opacity: 0.5;
     }
 
     .door-number {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 700;
       line-height: 1;
-      margin-bottom: 0.3rem;
       color: #fff6dc;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .door-flap.locked .door-number {
+    .door-cover.locked .door-number {
       color: #6f5c63;
       text-shadow: none;
     }
 
     .door-label {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       opacity: 0.96;
       letter-spacing: 0.02em;
     }
 
-    .flap-close-btn {
-      margin-top: 0.45rem;
-      background: #fffaf2;
-      color: var(--red-dark);
-      border: 1px solid #f0d7be;
-      border-radius: 999px;
-      padding: 0.22rem 0.62rem;
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-    }
-
-    .flap-close-btn:hover {
-      background: var(--gold-soft);
-    }
-
-    .box-inner.clickable-content {
-      cursor: pointer;
-      border-style: solid;
-      border-color: var(--gold);
-      background: #fffdf9;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .box-inner.clickable-content:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
-    }
-
-    /* Modale de lecture */
+    /* Modale de lecture adaptée mobile */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 22, 18, 0.65);
+      background: rgba(12, 22, 18, 0.7);
       backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 1rem;
+      padding:
+        calc(1rem + var(--safe-top))
+        calc(0.85rem + var(--safe-right))
+        calc(0.85rem + var(--safe-bottom))
+        calc(0.85rem + var(--safe-left));
       z-index: 50;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
     }
 
     .modal-backdrop.active {
@@ -563,52 +618,60 @@
       border-radius: 24px;
       max-width: 480px;
       width: 100%;
-      padding: 1.75rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      padding: 1.45rem 1.25rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
       position: relative;
       animation: popIn 0.22s ease-out;
-      max-height: 90vh;
+      max-height: 84dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       color: var(--ink);
     }
 
+    @media (min-width: 640px) {
+      .modal {
+        padding: 1.75rem;
+      }
+    }
+
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-day {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--red-dark);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
     }
 
     .modal-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.55rem;
-      margin-bottom: 0.85rem;
+      font-size: 1.42rem;
+      margin-bottom: 0.75rem;
       color: var(--ink);
+      line-height: 1.22;
     }
 
     .modal-body {
       color: #463138;
-      line-height: 1.65;
-      font-size: 1rem;
-      margin-bottom: 1.1rem;
+      line-height: 1.62;
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
       white-space: pre-line;
     }
 
     .modal-media {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       text-align: center;
     }
 
     .modal-media img {
       max-width: 100%;
-      max-height: 260px;
+      max-height: 250px;
       border-radius: 14px;
       object-fit: contain;
       border: 1px solid var(--border);
@@ -636,11 +699,12 @@
 
     button.btn {
       border: none;
-      border-radius: 12px;
-      padding: 0.65rem 1.2rem;
+      border-radius: 14px;
+      padding: 0.75rem 1.25rem;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
+      min-height: 44px;
       cursor: pointer;
     }
 
@@ -648,6 +712,13 @@
       background: linear-gradient(135deg, #d84756, #a82837);
       color: #fffaf2;
       box-shadow: 0 4px 12px rgba(168, 40, 55, 0.28);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .btn-primary {
+        width: auto;
+      }
     }
 
     .btn-primary:hover {
@@ -656,15 +727,17 @@
 
     .toast {
       position: fixed;
-      bottom: 1.25rem;
+      bottom: calc(1rem + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #172e24;
       color: #fffaf2;
       border: 1px solid rgba(234, 185, 86, 0.65);
-      padding: 0.65rem 1.15rem;
+      padding: 0.65rem 1.05rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+      max-width: calc(100vw - 1.5rem);
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -706,7 +779,6 @@
       <div class="countdown-pill" id="countdownPill">
         🎅 Noël dans : <strong id="countdownText">...</strong>
       </div>
-      <br />
       <div class="status-bar" id="statusBar">Chargement...</div>
     </header>
 
@@ -735,13 +807,13 @@
     (function initSnow() {
       const snowLayer = document.getElementById("snowLayer");
       const flakes = ["❄", "❅", "✻", "•"];
-      const count = 32;
+      const count = 28;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
         flake.textContent = flakes[i % flakes.length];
-        flake.style.left = `${(i * 3.2 + (i % 5) * 1.7) % 100}%`;
-        flake.style.fontSize = `${0.75 + (i % 4) * 0.28}rem`;
+        flake.style.left = `${(i * 3.5 + (i % 5) * 1.7) % 100}%`;
+        flake.style.fontSize = `${0.75 + (i % 4) * 0.25}rem`;
         flake.style.opacity = `${0.35 + (i % 5) * 0.12}`;
         const duration = 9 + (i % 7) * 2.1;
         flake.style.animationDuration = `${duration}s`;
@@ -947,7 +1019,7 @@
       christmasMp3.playFromStart();
       launchConfetti();
       renderStatusBar(allowedDay, openedDays);
-      setTimeout(() => openModal(item), 480);
+      setTimeout(() => openModal(item), 360);
     }
 
     function createMissingMediaNote(text) {
@@ -1008,145 +1080,101 @@
       grid.innerHTML = "";
 
       SURPRISES.forEach((item) => {
-        const slot = document.createElement("div");
-        slot.className = "door-slot";
+        const tile = document.createElement("div");
+        tile.className = "day-tile";
 
         const isAllowed = item.day <= allowedDay;
         const wasAlreadyOpened = openedDays.has(item.day);
 
-        const inner = document.createElement("div");
-        inner.className = "box-inner";
+        const content = document.createElement("div");
+        content.className = "tile-content";
 
         const thumbHtml = item.image
           ? `<img class="thumb-preview" src="${item.image}" alt="${item.title}" onerror="this.style.display='none'" />`
           : "";
 
-        const openedBadgeHtml = wasAlreadyOpened
-          ? `<span class="opened-pill">Déjà ouvert ✓</span>`
-          : "";
-
-        inner.innerHTML = `
-          ${openedBadgeHtml}
+        content.innerHTML = `
+          <span class="opened-pill">Déjà ouvert ✓</span>
           <span class="surprise-tag">${item.type}</span>
           ${thumbHtml}
           <div class="surprise-title">${item.title}</div>
           ${item.text ? `<p class="surprise-preview">${item.text}</p>` : ""}
         `;
 
-        const flap = document.createElement("button");
-        flap.type = "button";
-        flap.className = "door-flap" + (item.day === 24 ? " day-24" : "");
-        flap.setAttribute("aria-label", `Case ${item.day}`);
+        const footer = document.createElement("div");
+        footer.className = "tile-footer-actions";
+
+        const openAgainBtn = document.createElement("button");
+        openAgainBtn.type = "button";
+        openAgainBtn.className = "tile-action-btn";
+        openAgainBtn.textContent = "Lire";
+        openAgainBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerCaseOpening(item, allowedDay, openedDays);
+        });
+
+        const coverBtn = document.createElement("button");
+        coverBtn.type = "button";
+        coverBtn.className = "door-cover" + (item.day === 24 ? " day-24" : "");
+        coverBtn.setAttribute("aria-label", `Case ${item.day}`);
+
+        const hideCoverBtn = document.createElement("button");
+        hideCoverBtn.type = "button";
+        hideCoverBtn.className = "tile-action-btn";
+        hideCoverBtn.textContent = "Cacher";
+        hideCoverBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          tile.classList.remove("is-revealed");
+          coverBtn.classList.remove("is-opening");
+          coverBtn.innerHTML = `
+            <span class="door-number">${item.day}</span>
+            <span class="door-label">Rouvrir 🎁</span>
+          `;
+        });
+
+        footer.appendChild(openAgainBtn);
+        footer.appendChild(hideCoverBtn);
+
+        content.addEventListener("click", () => {
+          if (tile.classList.contains("is-revealed")) {
+            triggerCaseOpening(item, allowedDay, openedDays);
+          }
+        });
 
         if (!isAllowed) {
-          flap.classList.add("locked");
-          flap.innerHTML = `
-            <div class="door-content">
-              <span class="door-number">${item.day}</span>
-              <span class="door-label">🔒 Le ${item.day} déc.</span>
-            </div>
+          coverBtn.classList.add("locked");
+          coverBtn.innerHTML = `
+            <span class="door-number">${item.day}</span>
+            <span class="door-label">🔒 Le ${item.day} déc.</span>
           `;
-          flap.addEventListener("click", () => {
+          coverBtn.addEventListener("click", () => {
             showToast(`Patience ! La case ${item.day} s'ouvrira le ${item.day} décembre 🎄`);
           });
         } else if (wasAlreadyOpened) {
-          flap.classList.add("instant-open");
-          flap.innerHTML = `
-            <div class="door-content">
-              <span class="door-number">${item.day}</span>
-              <span class="door-label">Déjà ouvert ✓</span>
-              <button type="button" class="flap-close-btn" data-close-day="${item.day}">Refermer</button>
-            </div>
+          tile.classList.add("is-revealed");
+          coverBtn.classList.add("is-opening");
+          coverBtn.innerHTML = `
+            <span class="door-number">${item.day}</span>
+            <span class="door-label">Déjà ouvert ✓</span>
           `;
-          inner.classList.add("clickable-content");
-          inner.addEventListener("click", () => triggerCaseOpening(item, allowedDay, openedDays));
-
-          const closeBtn = flap.querySelector(".flap-close-btn");
-          closeBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            flap.classList.remove("instant-open");
-            flap.classList.remove("is-open");
-            flap.innerHTML = `
-              <div class="door-content">
-                <span class="door-number">${item.day}</span>
-                <span class="door-label">Déjà ouvert ✓ • Rouvrir</span>
-              </div>
-            `;
-            flap.onclick = () => {
-              flap.classList.add("is-open");
-              flap.innerHTML = `
-                <div class="door-content">
-                  <span class="door-number">${item.day}</span>
-                  <span class="door-label">Déjà ouvert ✓</span>
-                  <button type="button" class="flap-close-btn">Refermer</button>
-                </div>
-              `;
-              rebindCloseBtn();
-              triggerCaseOpening(item, allowedDay, openedDays);
-            };
-          });
-
-          function rebindCloseBtn() {
-            const btn = flap.querySelector(".flap-close-btn");
-            if (btn) {
-              btn.addEventListener("click", (ev) => {
-                ev.stopPropagation();
-                flap.classList.remove("is-open");
-                flap.innerHTML = `
-                  <div class="door-content">
-                    <span class="door-number">${item.day}</span>
-                    <span class="door-label">Déjà ouvert ✓ • Rouvrir</span>
-                  </div>
-                `;
-              });
-            }
-          }
         } else {
-          flap.innerHTML = `
-            <div class="door-content">
-              <span class="door-number">${item.day}</span>
-              <span class="door-label">Ouvrir 🎁</span>
-            </div>
+          coverBtn.innerHTML = `
+            <span class="door-number">${item.day}</span>
+            <span class="door-label">Ouvrir 🎁</span>
           `;
-          flap.addEventListener("click", () => {
-            flap.classList.add("is-open");
-            flap.innerHTML = `
-              <div class="door-content">
-                <span class="door-number">${item.day}</span>
-                <span class="door-label">Déjà ouvert ✓</span>
-                <button type="button" class="flap-close-btn">Refermer</button>
-              </div>
-            `;
+          coverBtn.addEventListener("click", () => {
             openedDays.add(item.day);
             saveOpenedDays(openedDays);
-            inner.classList.add("clickable-content");
-            if (!inner.querySelector(".opened-pill")) {
-              const badge = document.createElement("span");
-              badge.className = "opened-pill";
-              badge.textContent = "Déjà ouvert ✓";
-              inner.prepend(badge);
-            }
-            inner.addEventListener("click", () => triggerCaseOpening(item, allowedDay, openedDays));
-
-            const closeBtn = flap.querySelector(".flap-close-btn");
-            closeBtn.addEventListener("click", (ev) => {
-              ev.stopPropagation();
-              flap.classList.remove("is-open");
-              flap.innerHTML = `
-                <div class="door-content">
-                  <span class="door-number">${item.day}</span>
-                  <span class="door-label">Déjà ouvert ✓ • Rouvrir</span>
-                </div>
-              `;
-            });
-
+            tile.classList.add("is-revealed");
+            coverBtn.classList.add("is-opening");
             triggerCaseOpening(item, allowedDay, openedDays);
           });
         }
 
-        slot.appendChild(inner);
-        slot.appendChild(flap);
-        grid.appendChild(slot);
+        tile.appendChild(content);
+        tile.appendChild(footer);
+        tile.appendChild(coverBtn);
+        grid.appendChild(tile);
       });
     }
 
