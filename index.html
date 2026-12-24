@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Variables : couleurs et zones sûres (encoche iPhone) centralisées */
     :root {
       --bg-top: #10241d;
       --bg-mid: #1a382c;
@@ -31,17 +32,8 @@
       --safe-right: env(safe-area-inset-right, 0px);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 
     body {
       min-height: 100dvh;
@@ -71,11 +63,10 @@
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      pointer-events: none;
+      pointer-events: none; /* la décoration ne doit pas bloquer les clics */
       z-index: 40;
       padding: 0 0.5rem;
     }
-
     .string-lights::before {
       content: "";
       position: absolute;
@@ -86,7 +77,6 @@
       border-bottom: 2px solid rgba(255, 245, 220, 0.28);
       border-radius: 50%;
     }
-
     .bulb {
       width: 10px;
       height: 15px;
@@ -95,7 +85,6 @@
       position: relative;
       animation: twinkle 2.1s infinite ease-in-out alternate;
     }
-
     .bulb::before {
       content: "";
       position: absolute;
@@ -106,45 +95,17 @@
       background: #2b2420;
       border-radius: 2px 2px 0 0;
     }
-
-    .bulb:nth-child(4n+1) {
-      background: #ff5964;
-      box-shadow: 0 0 12px #ff5964, 0 0 22px rgba(255, 89, 100, 0.65);
-      animation-delay: 0s;
-    }
-
-    .bulb:nth-child(4n+2) {
-      background: #ffd166;
-      box-shadow: 0 0 12px #ffd166, 0 0 22px rgba(255, 209, 102, 0.65);
-      animation-delay: 0.52s;
-    }
-
-    .bulb:nth-child(4n+3) {
-      background: #4ea8de;
-      box-shadow: 0 0 12px #4ea8de, 0 0 22px rgba(78, 168, 222, 0.65);
-      animation-delay: 1.05s;
-    }
-
-    .bulb:nth-child(4n+4) {
-      background: #6bcb77;
-      box-shadow: 0 0 12px #6bcb77, 0 0 22px rgba(107, 203, 119, 0.65);
-      animation-delay: 1.58s;
-    }
-
+    .bulb:nth-child(4n+1) { background: #ff5964; box-shadow: 0 0 12px #ff5964, 0 0 22px rgba(255, 89, 100, 0.65); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166, 0 0 22px rgba(255, 209, 102, 0.65); animation-delay: 0.52s; }
+    .bulb:nth-child(4n+3) { background: #4ea8de; box-shadow: 0 0 12px #4ea8de, 0 0 22px rgba(78, 168, 222, 0.65); animation-delay: 1.05s; }
+    .bulb:nth-child(4n+4) { background: #6bcb77; box-shadow: 0 0 12px #6bcb77, 0 0 22px rgba(107, 203, 119, 0.65); animation-delay: 1.58s; }
     @keyframes twinkle {
       0% { opacity: 0.5; transform: scale(0.94); }
       100% { opacity: 1; transform: scale(1.08); }
     }
 
     /* ==================== FLOCONS DE NEIGE ==================== */
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .snowflake {
       position: absolute;
       top: -20px;
@@ -154,28 +115,14 @@
       text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
       will-change: transform;
     }
-
     @keyframes fall {
-      0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(16px, 50vh, 0) rotate(180deg);
-      }
-      100% {
-        transform: translate3d(-12px, 105vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+      50% { transform: translate3d(16px, 50vh, 0) rotate(180deg); }
+      100% { transform: translate3d(-12px, 105vh, 0) rotate(360deg); }
     }
 
     /* ==================== CONFETTIS D'OUVERTURE ==================== */
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 70;
-      overflow: hidden;
-    }
-
+    .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
     .confetti-piece {
       position: absolute;
       top: -14px;
@@ -185,37 +132,15 @@
       animation: confettiDrop linear forwards;
       will-change: transform, opacity;
     }
-
     @keyframes confettiDrop {
-      0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(620deg);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(620deg); opacity: 0; }
     }
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 5;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        max-width: 1080px;
-      }
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 1.4rem;
-    }
-
+    /* ==================== EN-TÊTE (mobile d'abord) ==================== */
+    .container { width: 100%; max-width: 420px; margin: 0 auto; position: relative; z-index: 5; }
+    @media (min-width: 640px) { .container { max-width: 1080px; } }
+    header { text-align: center; margin-bottom: 1.4rem; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -231,7 +156,6 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-
     h1 {
       font-family: 'Fraunces', Georgia, serif;
       font-size: 1.9rem;
@@ -240,31 +164,10 @@
       line-height: 1.15;
       margin-bottom: 0.55rem;
     }
-
-    @media (min-width: 640px) {
-      h1 {
-        font-size: clamp(2.1rem, 4.7vw, 3.2rem);
-      }
-    }
-
-    h1 .gold-accent {
-      color: var(--gold);
-    }
-
-    .subtitle {
-      color: #f4e6ea;
-      font-size: 0.94rem;
-      max-width: 360px;
-      margin: 0 auto 0.85rem;
-      line-height: 1.5;
-    }
-
-    @media (min-width: 640px) {
-      .subtitle {
-        font-size: 1rem;
-        max-width: 580px;
-      }
-    }
+    @media (min-width: 640px) { h1 { font-size: clamp(2.1rem, 4.7vw, 3.2rem); } }
+    h1 .gold-accent { color: var(--gold); }
+    .subtitle { color: #f4e6ea; font-size: 0.94rem; max-width: 360px; margin: 0 auto 0.85rem; line-height: 1.5; }
+    @media (min-width: 640px) { .subtitle { font-size: 1rem; max-width: 580px; } }
 
     /* ==================== COMPTE À REBOURS NOËL ==================== */
     .countdown-pill {
@@ -283,12 +186,7 @@
       -webkit-backdrop-filter: blur(6px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
-
-    .countdown-pill strong {
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .countdown-pill strong { color: #ffffff; font-variant-numeric: tabular-nums; }
     .status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -304,20 +202,10 @@
       box-shadow: var(--shadow);
       width: 100%;
     }
-
     @media (min-width: 640px) {
-      .status-bar {
-        display: inline-flex;
-        width: auto;
-        font-size: 0.9rem;
-        padding: 0.62rem 1.2rem;
-      }
+      .status-bar { display: inline-flex; width: auto; font-size: 0.9rem; padding: 0.62rem 1.2rem; }
     }
-
-    .status-bar strong {
-      color: var(--red-dark);
-    }
-
+    .status-bar strong { color: var(--red-dark); }
     .music-btn {
       display: inline-flex;
       align-items: center;
@@ -334,33 +222,12 @@
       min-height: 34px;
       transition: all 0.2s ease;
     }
+    .music-btn.playing { background: linear-gradient(135deg, #d84756, #a82837); color: #fffaf2; border-color: #a82837; }
 
-    .music-btn.playing {
-      background: linear-gradient(135deg, #d84756, #a82837);
-      color: #fffaf2;
-      border-color: #a82837;
-    }
-
-    /* ==================== NOUVELLE GRILLE MOBILE-FIRST ==================== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.35rem;
-      }
-    }
-
-    @media (min-width: 920px) {
-      .grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
+    /* ==================== GRILLE : 2, 4 puis 6 colonnes ==================== */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 1.35rem; } }
+    @media (min-width: 920px) { .grid { grid-template-columns: repeat(6, 1fr); } }
     .day-tile {
       position: relative;
       min-height: 148px;
@@ -375,27 +242,10 @@
       justify-content: space-between;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    @media (min-width: 640px) {
-      .day-tile {
-        min-height: 176px;
-      }
-    }
-
-    .day-tile.is-revealed {
-      border-style: solid;
-      border-color: var(--gold);
-      background: #fffdf9;
-    }
-
-    .day-tile.is-revealed .tile-content {
-      cursor: pointer;
-    }
-
-    .day-tile.is-revealed .tile-content:active {
-      background: #fff7e6;
-    }
-
+    @media (min-width: 640px) { .day-tile { min-height: 176px; } }
+    .day-tile.is-revealed { border-style: solid; border-color: var(--gold); background: #fffdf9; }
+    .day-tile.is-revealed .tile-content { cursor: pointer; }
+    .day-tile.is-revealed .tile-content:active { background: #fff7e6; }
     .tile-content {
       flex: 1;
       padding: 0.8rem 0.7rem 0.6rem;
@@ -406,7 +256,6 @@
       text-align: center;
       gap: 0.28rem;
     }
-
     .opened-pill {
       position: absolute;
       top: 0.45rem;
@@ -420,7 +269,6 @@
       border-radius: 999px;
       z-index: 2;
     }
-
     .surprise-tag {
       font-size: 0.64rem;
       font-weight: 700;
@@ -432,7 +280,6 @@
       padding: 0.16rem 0.5rem;
       border-radius: 999px;
     }
-
     .surprise-title {
       font-family: 'Fraunces', Georgia, serif;
       font-size: 0.92rem;
@@ -444,7 +291,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .surprise-preview {
       font-size: 0.74rem;
       color: var(--muted);
@@ -454,21 +300,8 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
-    .thumb-preview {
-      width: 100%;
-      max-height: 48px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #fff9f0;
-    }
-
-    .tile-footer-actions {
-      display: flex;
-      border-top: 1px solid #f0e0cc;
-      background: #fff8ed;
-    }
-
+    .thumb-preview { width: 100%; max-height: 48px; object-fit: contain; border-radius: 8px; background: #fff9f0; }
+    .tile-footer-actions { display: flex; border-top: 1px solid #f0e0cc; background: #fff8ed; }
     .tile-action-btn {
       flex: 1;
       border: none;
@@ -481,13 +314,9 @@
       min-height: 36px;
       cursor: pointer;
     }
+    .tile-action-btn + .tile-action-btn { border-left: 1px solid #f0e0cc; color: var(--muted); }
 
-    .tile-action-btn + .tile-action-btn {
-      border-left: 1px solid #f0e0cc;
-      color: var(--muted);
-    }
-
-    /* Couvercle avant ouverture : propre, tactile, sans rotation latérale étroite */
+    /* ==================== COUVERCLE DES CASES ==================== */
     .door-cover {
       position: absolute;
       inset: 0;
@@ -509,81 +338,21 @@
       z-index: 3;
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
+    .day-tile:nth-child(3n) .door-cover:not(.locked):not(.day-24) { background: linear-gradient(145deg, #276e50, #174733); }
+    .door-cover.day-24:not(.locked) { background: linear-gradient(145deg, #eab956, #b87c18); color: #24171b; box-shadow: inset 0 0 0 2px #fff6d6; }
+    .door-cover.day-24:not(.locked) .door-number { color: #24171b; text-shadow: 0 1px 0 rgba(255, 250, 220, 0.7); }
+    .door-cover::before { content: "❄️"; position: absolute; top: 0.45rem; right: 0.55rem; font-size: 0.82rem; opacity: 0.9; }
+    .door-cover.day-24::before { content: "⭐"; opacity: 1; font-size: 0.92rem; }
+    .door-cover:active:not(.locked) { transform: scale(0.97); }
+    /* Piège : opacity 0 ne suffit pas, pointer-events évite de cliquer sur un couvercle invisible */
+    .door-cover.is-opening { transform: translateY(-18px) scale(0.96); opacity: 0; pointer-events: none; }
+    .door-cover.locked { background: linear-gradient(145deg, #dfd4ce, #cbbcb4); color: #6f5c63; box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.65); cursor: not-allowed; }
+    .door-cover.locked::before { content: "🎄"; opacity: 0.5; }
+    .door-number { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1; color: #fff6dc; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+    .door-cover.locked .door-number { color: #6f5c63; text-shadow: none; }
+    .door-label { font-size: 0.76rem; font-weight: 700; opacity: 0.96; letter-spacing: 0.02em; }
 
-    .day-tile:nth-child(3n) .door-cover:not(.locked):not(.day-24) {
-      background: linear-gradient(145deg, #276e50, #174733);
-    }
-
-    .door-cover.day-24:not(.locked) {
-      background: linear-gradient(145deg, #eab956, #b87c18);
-      color: #24171b;
-      box-shadow: inset 0 0 0 2px #fff6d6;
-    }
-
-    .door-cover.day-24:not(.locked) .door-number {
-      color: #24171b;
-      text-shadow: 0 1px 0 rgba(255, 250, 220, 0.7);
-    }
-
-    .door-cover::before {
-      content: "❄️";
-      position: absolute;
-      top: 0.45rem;
-      right: 0.55rem;
-      font-size: 0.82rem;
-      opacity: 0.9;
-    }
-
-    .door-cover.day-24::before {
-      content: "⭐";
-      opacity: 1;
-      font-size: 0.92rem;
-    }
-
-    .door-cover:active:not(.locked) {
-      transform: scale(0.97);
-    }
-
-    .door-cover.is-opening {
-      transform: translateY(-18px) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .door-cover.locked {
-      background: linear-gradient(145deg, #dfd4ce, #cbbcb4);
-      color: #6f5c63;
-      box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.65);
-      cursor: not-allowed;
-    }
-
-    .door-cover.locked::before {
-      content: "🎄";
-      opacity: 0.5;
-    }
-
-    .door-number {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1;
-      color: #fff6dc;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-
-    .door-cover.locked .door-number {
-      color: #6f5c63;
-      text-shadow: none;
-    }
-
-    .door-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      opacity: 0.96;
-      letter-spacing: 0.02em;
-    }
-
-    /* Modale de lecture adaptée mobile */
+    /* ==================== MODALE DE LECTURE ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -600,18 +369,8 @@
         calc(0.85rem + var(--safe-left));
       z-index: 50;
     }
-
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 1rem;
-      }
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 1rem; } }
+    .modal-backdrop.active { display: flex; }
     .modal {
       background: #fffdf9;
       border: 2px solid var(--gold);
@@ -627,104 +386,25 @@
       -webkit-overflow-scrolling: touch;
       color: var(--ink);
     }
-
-    @media (min-width: 640px) {
-      .modal {
-        padding: 1.75rem;
-      }
-    }
-
+    @media (min-width: 640px) { .modal { padding: 1.75rem; } }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.96) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
+    .modal-day { font-size: 0.76rem; font-weight: 700; color: var(--red-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+    .modal-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.42rem; margin-bottom: 0.75rem; color: var(--ink); line-height: 1.22; }
+    .modal-body { color: #463138; line-height: 1.62; font-size: 0.98rem; margin-bottom: 1rem; white-space: pre-line; }
+    .modal-media { margin-bottom: 1.15rem; text-align: center; }
+    .modal-media img { max-width: 100%; max-height: 250px; border-radius: 14px; object-fit: contain; border: 1px solid var(--border); background: #fff9f0; }
+    .modal-media audio { width: 100%; margin-top: 0.35rem; }
+    .modal-media a.music-link { display: inline-block; margin-top: 0.5rem; color: var(--red-dark); font-weight: 600; text-decoration: underline; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+    button.btn { border: none; border-radius: 14px; padding: 0.75rem 1.25rem; font-family: inherit; font-weight: 600; font-size: 0.95rem; min-height: 44px; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #d84756, #a82837); color: #fffaf2; box-shadow: 0 4px 12px rgba(168, 40, 55, 0.28); width: 100%; }
+    @media (min-width: 640px) { .btn-primary { width: auto; } }
+    .btn-primary:hover { background: linear-gradient(135deg, #c63646, #8f1f2c); }
 
-    .modal-day {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--red-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.3rem;
-    }
-
-    .modal-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.42rem;
-      margin-bottom: 0.75rem;
-      color: var(--ink);
-      line-height: 1.22;
-    }
-
-    .modal-body {
-      color: #463138;
-      line-height: 1.62;
-      font-size: 0.98rem;
-      margin-bottom: 1rem;
-      white-space: pre-line;
-    }
-
-    .modal-media {
-      margin-bottom: 1.15rem;
-      text-align: center;
-    }
-
-    .modal-media img {
-      max-width: 100%;
-      max-height: 250px;
-      border-radius: 14px;
-      object-fit: contain;
-      border: 1px solid var(--border);
-      background: #fff9f0;
-    }
-
-    .modal-media audio {
-      width: 100%;
-      margin-top: 0.35rem;
-    }
-
-    .modal-media a.music-link {
-      display: inline-block;
-      margin-top: 0.5rem;
-      color: var(--red-dark);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-    }
-
-    button.btn {
-      border: none;
-      border-radius: 14px;
-      padding: 0.75rem 1.25rem;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.95rem;
-      min-height: 44px;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #d84756, #a82837);
-      color: #fffaf2;
-      box-shadow: 0 4px 12px rgba(168, 40, 55, 0.28);
-      width: 100%;
-    }
-
-    @media (min-width: 640px) {
-      .btn-primary {
-        width: auto;
-      }
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #c63646, #8f1f2c);
-    }
-
+    /* ==================== MESSAGE TEMPORAIRE ==================== */
     .toast {
       position: fixed;
       bottom: calc(1rem + var(--safe-bottom));
@@ -744,11 +424,7 @@
       z-index: 60;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -800,14 +476,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Chemin local vers ton fichier MP3 pour le test
+    // Chemin local vers ton fichier MP3 pour le test (respecte la casse du nom)
     const MP3_SRC = "calendrier.mp3";
 
-    // Génération douce des flocons de neige
+    // Génération douce des flocons de neige (fonction auto-exécutée)
     (function initSnow() {
       const snowLayer = document.getElementById("snowLayer");
       const flakes = ["❄", "❅", "✻", "•"];
-      const count = 28;
+      const count = 28; // trop de flocons ralentit les petits téléphones
       for (let i = 0; i < count; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
@@ -822,7 +498,7 @@
       }
     })();
 
-    // Compte à rebours jusqu'au 25 décembre
+    // Compte à rebours jusqu'au 25 décembre (piège : les mois commencent à 0, 11 = décembre)
     (function initCountdown() {
       const el = document.getElementById("countdownText");
       function update() {
@@ -844,7 +520,7 @@
       setInterval(update, 1000);
     })();
 
-    // Pluie de confettis dorés/rouges/verts lors de l'ouverture d'une case
+    // Pluie de confettis lors de l'ouverture d'une case (chaque élément est retiré ensuite)
     function launchConfetti() {
       const layer = document.getElementById("confettiLayer");
       const colors = ["#eab956", "#ff5964", "#6bcb77", "#fffaf2", "#ffd166"];
@@ -862,14 +538,13 @@
       }
     }
 
-    // Lecteur MP3 relancé depuis le début à chaque ouverture de case
+    // Lecteur MP3 relancé depuis le début à chaque ouverture de case.
+    // Piège : les navigateurs n'autorisent la lecture qu'après un clic de l'utilisateur.
     const christmasMp3 = (() => {
       const audio = document.getElementById("openingMp3");
       audio.src = MP3_SRC;
-      let playing = false;
 
       audio.addEventListener("error", () => {
-        playing = false;
         showToast(`Impossible de charger le MP3 : ${MP3_SRC}`);
       });
 
@@ -877,19 +552,11 @@
         playFromStart() {
           audio.currentTime = 0;
           const promise = audio.play();
-          if (promise && typeof promise.then === "function") {
-            promise.then(() => {
-              playing = true;
-            }).catch(() => {
-              playing = false;
-            });
-          } else {
-            playing = true;
-          }
+          // play() renvoie une promesse : on capte le refus pour éviter une erreur console
+          if (promise) promise.catch(() => {});
         },
         stop() {
           audio.pause();
-          playing = false;
         },
         toggle() {
           if (!audio.paused) {
@@ -897,10 +564,11 @@
           } else {
             this.playFromStart();
           }
-          return playing;
+          // FIX : paused change dès l'appel à play(), sans attendre la promesse
+          return !audio.paused;
         },
         isPlaying() {
-          return !audio.paused && playing;
+          return !audio.paused;
         }
       };
     })();
@@ -918,28 +586,32 @@
       { day: 7, type: "Mot doux", title: "Juste un mot", text: "Je voulais juste te dire que ta présence compte plis que tout pour moi, tu es ma raison de vivre ." },
       { day: 8, type: "Photo", title: "Photo coquine", text: "Une petite photo rien que pour toi eheheh." },
       { day: 9, type: "Mot doux", title: "Merci", text: "Merci pour ta patience, ta sensibilité et chaque petite attention que tu fais au quotidien, je t'aime plus que tout." },
-       { day: 10, type: "Rendez-vous", title: "Soirée jeux", text: "Un jeu de société, un jeu vidéo ou un jeu de dames rien que pour nous deux." },
+      { day: 10, type: "Rendez-vous", title: "Soirée jeux", text: "Un jeu de société, un jeu vidéo ou un jeu de dames rien que pour nous deux." },
       { day: 11, type: "Surprise", title: "Petit-déj au lit", text: "Aujourd'hui, c'est petit-déjeuner au lit préparé pour toi." },
       { day: 12, type: "Bon cadeau", title: "Bon pour un câlin", text: "Valable quand tu veux : un câlin. (joyeux 16 mois mon amour !!!)" },
       { day: 13, type: "Rendez-vous", title: "Instant photo & câlin", text: "Pause obligatoire : gros câlin et discussion sur nos meilleurs souvenirs de l'année." },
       { day: 14, type: "Mot doux", title: "À moitié chemin", text: "Déjà plus de dix jours avant le reveillon , et mon sourire sera toujours le même meme apres ces 500 jours je t'aime ." },
       { day: 15, type: "Mot doux", title: "Ton regard", text: "J'aime tellement quand nos regards se croisent et qu'on se comprend sans parler." },
-       { day: 16, type: "Musique", title: "Une jolie musique", text: "cette musique m'a fait penser a toi, je t'aime passe une bonne journée", musicUrl: "https://music.apple.com/us/song/see-you-again-feat-kali-uchis/1254572572?l=fr-FR" },
-       { day: 17, type: "Mot doux", title: "Mon moment préféré", text: "Ce sont souvent les moments simples avec toi que je garde le plus précieusement. Toute ma vie je me souviendrais de nous a regarder les vagues a Fecamp" },
+      { day: 16, type: "Musique", title: "Une jolie musique", text: "cette musique m'a fait penser a toi, je t'aime passe une bonne journée", musicUrl: "https://music.apple.com/us/song/see-you-again-feat-kali-uchis/1254572572?l=fr-FR" },
+      { day: 17, type: "Mot doux", title: "Mon moment préféré", text: "Ce sont souvent les moments simples avec toi que je garde le plus précieusement. Toute ma vie je me souviendrais de nous a regarder les vagues a Fecamp" },
       { day: 18, type: "Dessin", title: "Mon dessin pour toi", text: "Un petit dessin fait pour toi en attendant le reste.", image: "./calendrier.png" },
       { day: 19, type: "Surprise", title: "Surprise sucrée ", text: "Une surprise delicieuse pour toi t'attend dans la journée ." },
       { day: 20, type: "Mot doux", title: "Ce que j'apprécie chez toi", text: "J'admire ton sourire, ta sensibilité et la manière dont tu essaie me comprendre peu importe le moment ." },
-     { day: 21, type: "Bon cadeau", title: "Ton vœu exaucé", text: "Aujourd'hui, tu as le droit à un vœu : je dis oui à ce que tu veux ." },
+      { day: 21, type: "Bon cadeau", title: "Ton vœu exaucé", text: "Aujourd'hui, tu as le droit à un vœu : je dis oui à ce que tu veux ." },
       { day: 22, type: "Bon cadeau", title: "N'importe quel défi", text: "Aujourd'hui tu me balances n'importe quel défi à distance : vocal, photo, gage, commande... j'ai pas le droit de dire non." },
       { day: 23, type: "Mot doux", title: "La veille de la veille", text: "Meci d'ête toi, tout simplement. Je t'aime fort." },
-     {
+      {
         day: 24,
         type: "Grand final",
         title: "Le vrai cadeau est en route ✨",
         text: "Dernière case ouverte… mais la journée ne fait que commencer ! 👀🎁 Aujourd'hui, une surprise t'attend quelque part. Merci pour ces 500 jours, ils ont marqué les plus beau instant de ma vie . Joyeux Réveillon mon cœur ❤️🌹"
-      };
+      }
+    ]; // FIX : ce "]" manquait et bloquait tout le script
+
+    // ==================== SAUVEGARDE DES CASES OUVERTES ====================
     const STORAGE_KEY = "avent_copine_opened_days_v3";
 
+    // Jour autorisé : 0 avant décembre, sinon la date du jour plafonnée à 24
     function getCurrentDecemberDay() {
       const now = new Date();
       if (now.getMonth() === 11) {
@@ -948,6 +620,7 @@
       return 0;
     }
 
+    // try/catch : le stockage peut être bloqué (navigation privée) ou corrompu
     function loadOpenedDays() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -965,6 +638,7 @@
       }
     }
 
+    // ==================== MODALE ET MESSAGES ====================
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalDay = document.getElementById("modalDay");
     const modalTitle = document.getElementById("modalTitle");
@@ -977,10 +651,11 @@
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      clearTimeout(toastTimer);
+      clearTimeout(toastTimer); // évite qu'un ancien minuteur cache le nouveau message
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
+    // textContent (et non innerHTML) : aucun risque d'injection HTML
     function openModal(item) {
       modalDay.textContent = `🎄 ${item.day} décembre • ${item.type} • Déjà ouvert`;
       modalTitle.textContent = item.title;
@@ -1010,7 +685,7 @@
         link.className = "music-link";
         link.href = item.musicUrl;
         link.target = "_blank";
-        link.rel = "noopener noreferrer";
+        link.rel = "noopener noreferrer"; // sécurité pour les liens externes
         link.textContent = "🎵 Écouter la musique";
         modalMedia.appendChild(link);
       }
@@ -1022,7 +697,7 @@
       christmasMp3.playFromStart();
       launchConfetti();
       renderStatusBar(allowedDay, openedDays);
-      setTimeout(() => openModal(item), 360);
+      setTimeout(() => openModal(item), 360); // laisse finir l'animation
     }
 
     function createMissingMediaNote(text) {
@@ -1042,6 +717,7 @@
       if (audio) audio.pause();
     }
 
+    // Trois façons de fermer : bouton, clic sur le fond, touche Échap
     closeModalBtn.addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", (e) => {
       if (e.target === modalBackdrop) closeModal();
@@ -1050,6 +726,7 @@
       if (e.key === "Escape") closeModal();
     });
 
+    // ==================== BARRE D'ÉTAT ====================
     function renderStatusBar(allowedDay, openedDays) {
       const statusBar = document.getElementById("statusBar");
       const dateInfo = allowedDay === 0
@@ -1067,6 +744,7 @@
         </button>
       `;
 
+      // Le bouton est recréé à chaque rendu : il faut réattacher l'écouteur
       document.getElementById("toggleMusicBtn").addEventListener("click", () => {
         const nowPlaying = christmasMp3.toggle();
         showToast(nowPlaying ? "🎶 Lecture du MP3 lancée !" : "🔇 MP3 mis en pause.");
@@ -1074,6 +752,9 @@
       });
     }
 
+    // ==================== CONSTRUCTION DU CALENDRIER ====================
+    // innerHTML est sûr ici car les données sont écrites par toi ;
+    // ne jamais y mettre un texte saisi par un visiteur (faille XSS).
     function renderCalendar() {
       const grid = document.getElementById("calendarGrid");
       const allowedDay = getCurrentDecemberDay();
@@ -1153,20 +834,18 @@
           coverBtn.addEventListener("click", () => {
             showToast(`Patience ! La case ${item.day} s'ouvrira le ${item.day} décembre 🎄`);
           });
-        } else if (wasAlreadyOpened) {
-          tile.classList.add("is-revealed");
-          coverBtn.classList.add("is-opening");
-          coverBtn.innerHTML = `
-            <span class="door-number">${item.day}</span>
-            <span class="door-label">Déjà ouvert ✓</span>
-          `;
         } else {
+          // FIX : toute case débloquée a un écouteur, sinon "Rouvrir" ne faisait rien
+          if (wasAlreadyOpened) {
+            tile.classList.add("is-revealed");
+            coverBtn.classList.add("is-opening");
+          }
           coverBtn.innerHTML = `
             <span class="door-number">${item.day}</span>
-            <span class="door-label">Ouvrir 🎁</span>
+            <span class="door-label">${wasAlreadyOpened ? "Déjà ouvert ✓" : "Ouvrir 🎁"}</span>
           `;
           coverBtn.addEventListener("click", () => {
-            openedDays.add(item.day);
+            openedDays.add(item.day); // un Set ignore les doublons
             saveOpenedDays(openedDays);
             tile.classList.add("is-revealed");
             coverBtn.classList.add("is-opening");
